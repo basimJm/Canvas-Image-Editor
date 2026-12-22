@@ -27,7 +27,12 @@ kotlin {
         }
         commonMain.dependencies {
             // The sample consumes the SDK exactly as a third party would: public API only.
-            implementation(project(":canvas-image"))
+            // Default: the published artifact. Use -PcanvasImageLocal=true to build against the module source.
+            if (providers.gradleProperty("canvasImageLocal").orNull == "true") {
+                implementation(project(":canvas-image"))
+            } else {
+                implementation("com.gitkmp.canvasimage:canvas-image:${providers.gradleProperty("canvasImageVersion").getOrElse("0.1.1")}")
+            }
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material3)

@@ -55,6 +55,7 @@ import com.gitkmp.canvasimage.CropAspectRatio
 import com.gitkmp.canvasimage.EditedImage
 import com.gitkmp.canvasimage.EditorFeature
 import com.gitkmp.canvasimage.internal.engine.CropShape
+import com.gitkmp.canvasimage.internal.engine.NormRect
 import com.gitkmp.canvasimage.internal.engine.ImageLayer
 import com.gitkmp.canvasimage.internal.engine.Layer
 import com.gitkmp.canvasimage.internal.engine.NormPoint
@@ -149,7 +150,13 @@ internal fun EditorContent(
 
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-            TopBar(state, onIntent)
+            TopBar(state, onIntent) {
+                // A crop/shape still being framed is committed first so Save never drops it.
+                if (activeTool in CropTools && (cropController.viewRect != NormRect.Full || cropShape != CropShape.Rectangle)) {
+                    onIntent(EditorIntent.ApplyCrop(cropController.viewRect, cropShape))
+                }
+                onIntent(EditorIntent.Export)
+            }
             Workspace(
                 state, brush, onIntent,
                 cropShape, cropRatio, cropController,
@@ -220,7 +227,7 @@ private fun toolGlyph(f: EditorFeature) = when (f) {
 // ---- top bar --------------------------------------------------------------------------------
 
 @Composable
-private fun TopBar(state: EditorState, onIntent: (EditorIntent) -> Unit) {
+private fun TopBar(state: EditorState, onIntent: (EditorIntent) -> Unit, onSave: () -> Unit) {
     val ready = state.status == EditorStatus.Ready
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
@@ -236,7 +243,7 @@ private fun TopBar(state: EditorState, onIntent: (EditorIntent) -> Unit) {
         IconBtn(Glyph.Redo, EditorStrings.Redo, { onIntent(EditorIntent.Redo) }, Modifier.testTag(EditorTags.Redo), enabled = ready && state.canRedo)
         IconBtn(Glyph.Reset, EditorStrings.Reset, { onIntent(EditorIntent.Reset) }, Modifier.testTag(EditorTags.Reset), enabled = ready && state.hasChanges)
         Box(Modifier.width(8.dp))
-        PrimaryButton(EditorStrings.Save, { onIntent(EditorIntent.Export) }, Modifier.testTag(EditorTags.Save), enabled = ready)
+        PrimaryButton(EditorStrings.Save, onSave, Modifier.testTag(EditorTags.Save), enabled = ready)
     }
 }
 
