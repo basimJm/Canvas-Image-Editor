@@ -1,0 +1,16 @@
+.idea/
+*.iml
+.DS_Store
+build/
+.gradle/
+.kotlin/
+local.properties
+*.apk
+*.aar
+.swiftpm/
+.build/
+xcuserdata/
+DerivedData/
+*.jks
+*.keystore
+secrets.properties
