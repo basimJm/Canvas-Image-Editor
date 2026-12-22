@@ -29,6 +29,8 @@ public fun CanvasImageEditor(
     modifier: Modifier = Modifier,
     config: CanvasImageConfig = CanvasImageConfig.Default,
 ) {
+    // Unique per launch so ViewModels from a previous (dismissed) launch are never reused.
+    val session = rememberSaveable { kotlin.random.Random.nextLong().toString() }
     var uris by rememberSaveable { mutableStateOf<List<String>?>(null) }
     var index by rememberSaveable { mutableStateOf(0) }
     // Exported images are not saveable; they are only held for the duration of the flow.
@@ -41,6 +43,7 @@ public fun CanvasImageEditor(
         if (picked == null) {
             ImageAcquisitionScreen(
                 config = config.sources,
+                sessionKey = session,
                 onOutcome = { outcome ->
                     when (outcome) {
                         is AcquisitionOutcome.Picked -> uris = outcome.images.map { it.uri }
@@ -52,6 +55,7 @@ public fun CanvasImageEditor(
         } else if (index < picked.size) {
             EditorScreen(
                 uri = picked[index],
+                sessionKey = session,
                 config = config,
                 onExported = { image ->
                     exported += image

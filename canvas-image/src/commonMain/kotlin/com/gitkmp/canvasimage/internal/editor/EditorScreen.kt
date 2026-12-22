@@ -85,6 +85,7 @@ internal object EditorTags {
 @Composable
 internal fun EditorScreen(
     uri: String,
+    sessionKey: String,
     config: CanvasImageConfig,
     onExported: (EditedImage) -> Unit,
     onFailed: (CanvasImageError) -> Unit,
@@ -94,7 +95,7 @@ internal fun EditorScreen(
     val codec = rememberImageCodec()
     val textRasterizer = rememberTextRasterizer()
     val viewModel = viewModel<EditorViewModel>(
-        key = uri,
+        key = "editor:$sessionKey:$uri",
         factory = viewModelFactory { initializer { EditorViewModel(config, codec, textRasterizer) } },
     )
     val state by viewModel.state.collectAsState()

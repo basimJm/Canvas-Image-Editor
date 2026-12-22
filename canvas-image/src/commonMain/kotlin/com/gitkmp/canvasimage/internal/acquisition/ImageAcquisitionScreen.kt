@@ -60,10 +60,12 @@ internal object AcquisitionTags {
 @Composable
 internal fun ImageAcquisitionScreen(
     config: ImageSourceConfig,
+    sessionKey: String,
     onOutcome: (AcquisitionOutcome) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val viewModel = viewModel<AcquisitionViewModel>(
+        key = "acquisition:$sessionKey",
         factory = viewModelFactory { initializer { AcquisitionViewModel(config) } },
     )
     val state by viewModel.state.collectAsState()

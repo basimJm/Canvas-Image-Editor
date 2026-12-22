@@ -1,0 +1,322 @@
+public final class com/gitkmp/canvasimage/CanvasImageColors {
+	public static final field $stable I
+	public static final field Companion Lcom/gitkmp/canvasimage/CanvasImageColors$Companion;
+	public synthetic fun <init> (JJJJJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy--K518z4 (JJJJJJJJJJ)Lcom/gitkmp/canvasimage/CanvasImageColors;
+	public static synthetic fun copy--K518z4$default (Lcom/gitkmp/canvasimage/CanvasImageColors;JJJJJJJJJJILjava/lang/Object;)Lcom/gitkmp/canvasimage/CanvasImageColors;
+	public final fun getAccent-0d7_KjU ()J
+	public final fun getBackground-0d7_KjU ()J
+	public final fun getCanvas-0d7_KjU ()J
+	public final fun getContent-0d7_KjU ()J
+	public final fun getContentMuted-0d7_KjU ()J
+	public final fun getDanger-0d7_KjU ()J
+	public final fun getOnAccent-0d7_KjU ()J
+	public final fun getOutline-0d7_KjU ()J
+	public final fun getSurface-0d7_KjU ()J
+	public final fun getSurfaceVariant-0d7_KjU ()J
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageColors$Companion {
+	public final fun getDark ()Lcom/gitkmp/canvasimage/CanvasImageColors;
+	public final fun getLight ()Lcom/gitkmp/canvasimage/CanvasImageColors;
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageConfig {
+	public static final field $stable I
+	public static final field Companion Lcom/gitkmp/canvasimage/CanvasImageConfig$Companion;
+	public synthetic fun <init> (Ljava/util/Set;Lcom/gitkmp/canvasimage/CropConfig;Lcom/gitkmp/canvasimage/ExportConfig;Lcom/gitkmp/canvasimage/ImageSizeLimits;Lcom/gitkmp/canvasimage/ImageSourceConfig;Lcom/gitkmp/canvasimage/CanvasImageTheme;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCrop ()Lcom/gitkmp/canvasimage/CropConfig;
+	public final fun getExport ()Lcom/gitkmp/canvasimage/ExportConfig;
+	public final fun getFeatures ()Ljava/util/Set;
+	public final fun getSizeLimits ()Lcom/gitkmp/canvasimage/ImageSizeLimits;
+	public final fun getSources ()Lcom/gitkmp/canvasimage/ImageSourceConfig;
+	public final fun getTheme ()Lcom/gitkmp/canvasimage/CanvasImageTheme;
+	public final fun isEnabled (Lcom/gitkmp/canvasimage/EditorFeature;)Z
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageConfig$Builder {
+	public static final field $stable I
+	public final fun getCrop ()Lcom/gitkmp/canvasimage/CropConfig;
+	public final fun getExport ()Lcom/gitkmp/canvasimage/ExportConfig;
+	public final fun getFeatures ()Ljava/util/Set;
+	public final fun getSizeLimits ()Lcom/gitkmp/canvasimage/ImageSizeLimits;
+	public final fun getSources ()Lcom/gitkmp/canvasimage/ImageSourceConfig;
+	public final fun getTheme ()Lcom/gitkmp/canvasimage/CanvasImageTheme;
+	public final fun setCrop (Lcom/gitkmp/canvasimage/CropConfig;)V
+	public final fun setExport (Lcom/gitkmp/canvasimage/ExportConfig;)V
+	public final fun setFeatures (Ljava/util/Set;)V
+	public final fun setSizeLimits (Lcom/gitkmp/canvasimage/ImageSizeLimits;)V
+	public final fun setSources (Lcom/gitkmp/canvasimage/ImageSourceConfig;)V
+	public final fun setTheme (Lcom/gitkmp/canvasimage/CanvasImageTheme;)V
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageConfig$Companion {
+	public final fun getDefault ()Lcom/gitkmp/canvasimage/CanvasImageConfig;
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageConfigKt {
+	public static final fun CanvasImageConfig (Lkotlin/jvm/functions/Function1;)Lcom/gitkmp/canvasimage/CanvasImageConfig;
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageEditorKt {
+	public static final fun CanvasImageEditor (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lcom/gitkmp/canvasimage/CanvasImageConfig;Landroidx/compose/runtime/Composer;II)V
+}
+
+public abstract class com/gitkmp/canvasimage/CanvasImageError {
+	public static final field $stable I
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCause ()Ljava/lang/Throwable;
+	public final fun getMessage ()Ljava/lang/String;
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageError$DecodeFailed : com/gitkmp/canvasimage/CanvasImageError {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageError$ExportFailed : com/gitkmp/canvasimage/CanvasImageError {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageError$OutOfMemory : com/gitkmp/canvasimage/CanvasImageError {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageError$PermissionDenied : com/gitkmp/canvasimage/CanvasImageError {
+	public static final field $stable I
+	public fun <init> (Lcom/gitkmp/canvasimage/Permission;Z)V
+	public final fun getCanRequestAgain ()Z
+	public final fun getPermission ()Lcom/gitkmp/canvasimage/Permission;
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageError$SourceUnavailable : com/gitkmp/canvasimage/CanvasImageError {
+	public static final field $stable I
+	public fun <init> (Lcom/gitkmp/canvasimage/ImageSource;)V
+	public final fun getSource ()Lcom/gitkmp/canvasimage/ImageSource;
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageError$Unknown : com/gitkmp/canvasimage/CanvasImageError {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public abstract interface class com/gitkmp/canvasimage/CanvasImageResult {
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageResult$Cancelled : com/gitkmp/canvasimage/CanvasImageResult {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/gitkmp/canvasimage/CanvasImageResult$Cancelled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageResult$Failure : com/gitkmp/canvasimage/CanvasImageResult {
+	public static final field $stable I
+	public fun <init> (Lcom/gitkmp/canvasimage/CanvasImageError;)V
+	public final fun getError ()Lcom/gitkmp/canvasimage/CanvasImageError;
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageResult$Success : com/gitkmp/canvasimage/CanvasImageResult {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;)V
+	public final fun getImages ()Ljava/util/List;
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageShapes {
+	public static final field $stable I
+	public synthetic fun <init> (FFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (FFFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-2z7ARbQ (FFF)Lcom/gitkmp/canvasimage/CanvasImageShapes;
+	public static synthetic fun copy-2z7ARbQ$default (Lcom/gitkmp/canvasimage/CanvasImageShapes;FFFILjava/lang/Object;)Lcom/gitkmp/canvasimage/CanvasImageShapes;
+	public final fun getLarge-D9Ej5fM ()F
+	public final fun getMedium-D9Ej5fM ()F
+	public final fun getSmall-D9Ej5fM ()F
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageTheme {
+	public static final field $stable I
+	public static final field Companion Lcom/gitkmp/canvasimage/CanvasImageTheme$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/gitkmp/canvasimage/CanvasImageColors;Lcom/gitkmp/canvasimage/CanvasImageShapes;Lcom/gitkmp/canvasimage/CanvasImageTypography;Z)V
+	public synthetic fun <init> (Lcom/gitkmp/canvasimage/CanvasImageColors;Lcom/gitkmp/canvasimage/CanvasImageShapes;Lcom/gitkmp/canvasimage/CanvasImageTypography;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy (Lcom/gitkmp/canvasimage/CanvasImageColors;Lcom/gitkmp/canvasimage/CanvasImageShapes;Lcom/gitkmp/canvasimage/CanvasImageTypography;Z)Lcom/gitkmp/canvasimage/CanvasImageTheme;
+	public static synthetic fun copy$default (Lcom/gitkmp/canvasimage/CanvasImageTheme;Lcom/gitkmp/canvasimage/CanvasImageColors;Lcom/gitkmp/canvasimage/CanvasImageShapes;Lcom/gitkmp/canvasimage/CanvasImageTypography;ZILjava/lang/Object;)Lcom/gitkmp/canvasimage/CanvasImageTheme;
+	public final fun getColors ()Lcom/gitkmp/canvasimage/CanvasImageColors;
+	public final fun getShapes ()Lcom/gitkmp/canvasimage/CanvasImageShapes;
+	public final fun getTypography ()Lcom/gitkmp/canvasimage/CanvasImageTypography;
+	public final fun isDark ()Z
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageTheme$Companion {
+	public final fun getDark ()Lcom/gitkmp/canvasimage/CanvasImageTheme;
+	public final fun getLight ()Lcom/gitkmp/canvasimage/CanvasImageTheme;
+}
+
+public final class com/gitkmp/canvasimage/CanvasImageTypography {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Landroidx/compose/ui/text/font/FontFamily;F)V
+	public synthetic fun <init> (Landroidx/compose/ui/text/font/FontFamily;FILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy (Landroidx/compose/ui/text/font/FontFamily;F)Lcom/gitkmp/canvasimage/CanvasImageTypography;
+	public static synthetic fun copy$default (Lcom/gitkmp/canvasimage/CanvasImageTypography;Landroidx/compose/ui/text/font/FontFamily;FILjava/lang/Object;)Lcom/gitkmp/canvasimage/CanvasImageTypography;
+	public final fun getFontFamily ()Landroidx/compose/ui/text/font/FontFamily;
+	public final fun getScale ()F
+}
+
+public abstract interface class com/gitkmp/canvasimage/CropAspectRatio {
+	public static final field Companion Lcom/gitkmp/canvasimage/CropAspectRatio$Companion;
+}
+
+public final class com/gitkmp/canvasimage/CropAspectRatio$Companion {
+	public final fun getRatio16x9 ()Lcom/gitkmp/canvasimage/CropAspectRatio;
+	public final fun getRatio4x3 ()Lcom/gitkmp/canvasimage/CropAspectRatio;
+	public final fun getSquare ()Lcom/gitkmp/canvasimage/CropAspectRatio;
+}
+
+public final class com/gitkmp/canvasimage/CropAspectRatio$Fixed : com/gitkmp/canvasimage/CropAspectRatio {
+	public static final field $stable I
+	public fun <init> (II)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeight ()I
+	public final fun getWidth ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/gitkmp/canvasimage/CropAspectRatio$Freeform : com/gitkmp/canvasimage/CropAspectRatio {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/gitkmp/canvasimage/CropAspectRatio$Freeform;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/gitkmp/canvasimage/CropAspectRatio$Original : com/gitkmp/canvasimage/CropAspectRatio {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/gitkmp/canvasimage/CropAspectRatio$Original;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/gitkmp/canvasimage/CropConfig {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lcom/gitkmp/canvasimage/CropAspectRatio;Ljava/util/List;)V
+	public synthetic fun <init> (Lcom/gitkmp/canvasimage/CropAspectRatio;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAvailableRatios ()Ljava/util/List;
+	public final fun getDefaultRatio ()Lcom/gitkmp/canvasimage/CropAspectRatio;
+}
+
+public final class com/gitkmp/canvasimage/EditedImage {
+	public static final field $stable I
+	public fun <init> ([BLcom/gitkmp/canvasimage/ExportFormat;II)V
+	public final fun getBytes ()[B
+	public final fun getFormat ()Lcom/gitkmp/canvasimage/ExportFormat;
+	public final fun getHeight ()I
+	public final fun getWidth ()I
+}
+
+public final class com/gitkmp/canvasimage/EditorFeature : java/lang/Enum {
+	public static final field Adjustments Lcom/gitkmp/canvasimage/EditorFeature;
+	public static final field Blur Lcom/gitkmp/canvasimage/EditorFeature;
+	public static final field Crop Lcom/gitkmp/canvasimage/EditorFeature;
+	public static final field Drawing Lcom/gitkmp/canvasimage/EditorFeature;
+	public static final field Filters Lcom/gitkmp/canvasimage/EditorFeature;
+	public static final field Flip Lcom/gitkmp/canvasimage/EditorFeature;
+	public static final field ImageOverlays Lcom/gitkmp/canvasimage/EditorFeature;
+	public static final field Resize Lcom/gitkmp/canvasimage/EditorFeature;
+	public static final field Rotate Lcom/gitkmp/canvasimage/EditorFeature;
+	public static final field Shapes Lcom/gitkmp/canvasimage/EditorFeature;
+	public static final field Stickers Lcom/gitkmp/canvasimage/EditorFeature;
+	public static final field Text Lcom/gitkmp/canvasimage/EditorFeature;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/gitkmp/canvasimage/EditorFeature;
+	public static fun values ()[Lcom/gitkmp/canvasimage/EditorFeature;
+}
+
+public final class com/gitkmp/canvasimage/ExportConfig {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lcom/gitkmp/canvasimage/ExportFormat;I)V
+	public synthetic fun <init> (Lcom/gitkmp/canvasimage/ExportFormat;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getFormat ()Lcom/gitkmp/canvasimage/ExportFormat;
+	public final fun getQuality ()I
+}
+
+public final class com/gitkmp/canvasimage/ExportFormat : java/lang/Enum {
+	public static final field Jpeg Lcom/gitkmp/canvasimage/ExportFormat;
+	public static final field Png Lcom/gitkmp/canvasimage/ExportFormat;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getMimeType ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lcom/gitkmp/canvasimage/ExportFormat;
+	public static fun values ()[Lcom/gitkmp/canvasimage/ExportFormat;
+}
+
+public final class com/gitkmp/canvasimage/ImageSizeLimits {
+	public static final field $stable I
+	public static final field Companion Lcom/gitkmp/canvasimage/ImageSizeLimits$Companion;
+	public static final field DEFAULT_MAX_INPUT_LONG_EDGE I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Integer;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/Integer;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getMaxInputLongEdge ()Ljava/lang/Integer;
+	public final fun getMaxOutputLongEdge ()Ljava/lang/Integer;
+}
+
+public final class com/gitkmp/canvasimage/ImageSizeLimits$Companion {
+}
+
+public final class com/gitkmp/canvasimage/ImageSource : java/lang/Enum {
+	public static final field Camera Lcom/gitkmp/canvasimage/ImageSource;
+	public static final field Gallery Lcom/gitkmp/canvasimage/ImageSource;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/gitkmp/canvasimage/ImageSource;
+	public static fun values ()[Lcom/gitkmp/canvasimage/ImageSource;
+}
+
+public final class com/gitkmp/canvasimage/ImageSourceConfig {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (ZZI)V
+	public synthetic fun <init> (ZZIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAllowMultiple ()Z
+	public final fun getCameraEnabled ()Z
+	public final fun getGalleryEnabled ()Z
+	public final fun getMaxSelection ()I
+}
+
+public final class com/gitkmp/canvasimage/Permission : java/lang/Enum {
+	public static final field Camera Lcom/gitkmp/canvasimage/Permission;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/gitkmp/canvasimage/Permission;
+	public static fun values ()[Lcom/gitkmp/canvasimage/Permission;
+}
+
+public final class com/gitkmp/canvasimage/internal/acquisition/ComposableSingletons$ImageAcquisitionScreenKt {
+	public static final field INSTANCE Lcom/gitkmp/canvasimage/internal/acquisition/ComposableSingletons$ImageAcquisitionScreenKt;
+	public fun <init> ()V
+	public final fun getLambda$-1116224663$canvas_image ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1173549886$canvas_image ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1952450290$canvas_image ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$231369143$canvas_image ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/gitkmp/canvasimage/internal/editor/ComposableSingletons$EditorPanelsKt {
+	public static final field INSTANCE Lcom/gitkmp/canvasimage/internal/editor/ComposableSingletons$EditorPanelsKt;
+	public fun <init> ()V
+	public final fun getLambda$-862470230$canvas_image ()Lkotlin/jvm/functions/Function2;
+}
+

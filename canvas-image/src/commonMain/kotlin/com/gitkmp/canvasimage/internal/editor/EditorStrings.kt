@@ -62,3 +62,6 @@ internal object EditorStrings {
     const val ErrorMemory = "Not enough memory to process this image."
     const val ErrorGeneric = "Something went wrong."
 }
+
+/** Human-readable label for an enum constant, e.g. `BlackAndWhite` becomes "Black And White". */
+internal val Enum<*>.label: String get() = name.replace(Regex("(?<=[a-z])(?=[A-Z])"), " ")

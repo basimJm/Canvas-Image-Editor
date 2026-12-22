@@ -78,7 +78,7 @@ internal fun ToolPanel(
 ) {
     val tool = state.activeTool ?: return
     Column(
-        Modifier.fillMaxWidth().heightIn(max = 280.dp).verticalScroll(rememberScrollState())
+        Modifier.fillMaxWidth().heightIn(max = 320.dp).verticalScroll(rememberScrollState())
             .padding(start = 20.dp, end = 20.dp, top = 18.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -276,12 +276,12 @@ private fun AdjustPanel(state: EditorState, onIntent: (EditorIntent) -> Unit) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(AdjustmentKind.entries) { k ->
             val changed = state.recipe.adjustments.valueOf(k) != 0f
-            Pill(if (changed) "${k.name} •" else k.name, k == kind, { kind = k })
+            Pill(if (changed) "${k.label} •" else k.label, k == kind, { kind = k })
         }
     }
     val value = state.recipe.adjustments.valueOf(kind)
     LabeledSlider(
-        label = kind.name, value = value,
+        label = kind.label, value = value,
         range = if (kind == AdjustmentKind.Sharpness) 0f..1f else -1f..1f,
         onChange = { onIntent(EditorIntent.SetAdjustment(kind, it, commit = false)) },
         onFinished = { onIntent(EditorIntent.SetAdjustment(kind, value, commit = true)) },
@@ -296,13 +296,17 @@ private fun FilterPanel(state: EditorState, onIntent: (EditorIntent) -> Unit, ty
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(types) { t ->
                 val active = state.recipe.filters.any { it.type == t }
-                Pill(if (active) "${t.name} •" else t.name, t == type, { type = t })
+                Pill(if (active) "${t.label} •" else t.label, t == type, {
+                    type = t
+                    // Selecting an inactive filter applies it right away at full strength.
+                    if (!active) onIntent(EditorIntent.SetFilter(t, 1f, commit = true))
+                })
             }
         }
     }
     val value = state.recipe.filters.firstOrNull { it.type == type }?.intensity ?: 0f
     LabeledSlider(
-        label = type.name, value = value, range = 0f..1f,
+        label = type.label, value = value, range = 0f..1f,
         onChange = { onIntent(EditorIntent.SetFilter(type, it, commit = false)) },
         onFinished = { onIntent(EditorIntent.SetFilter(type, value, commit = true)) },
     )
@@ -325,7 +329,7 @@ private fun TextPanel(state: EditorState, brush: BrushStyle, onBrush: (BrushStyl
     LabeledSlider(EditorStrings.TextSize, size, 0.03f..0.2f, { size = it })
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         item { Pill(EditorStrings.Bold, bold, { bold = !bold }) }
-        items(TextAlignment.entries) { Pill(it.name, alignment == it, { alignment = it }) }
+        items(TextAlignment.entries) { Pill(it.label, alignment == it, { alignment = it }) }
     }
     PrimaryButton(
         EditorStrings.AddText,
@@ -345,7 +349,7 @@ private fun MarksPanel(brush: BrushStyle, onBrush: (BrushStyle) -> Unit, onInten
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         item { Pill("Filled", filled, { filled = !filled }) }
         items(ShapeKind.entries) { kind ->
-            Pill(kind.name, false, {
+            Pill(kind.label, false, {
                 val line = kind == ShapeKind.Line || kind == ShapeKind.Arrow
                 val start = if (line) NormPoint(0.2f, 0.5f) else NormPoint(0.3f, 0.35f)
                 val end = if (line) NormPoint(0.8f, 0.5f) else NormPoint(0.7f, 0.65f)

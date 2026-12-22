@@ -12,8 +12,13 @@ plugins {
 group = providers.gradleProperty("GROUP").get()
 version = providers.gradleProperty("VERSION_NAME").get()
 
+@OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
 kotlin {
     explicitApi()
+
+    abiValidation {
+        enabled = true
+    }
 
     androidLibrary {
         namespace = "com.gitkmp.canvasimage"
